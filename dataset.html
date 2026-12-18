@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dataset &amp; Leakage Analysis — AI4I Telemetry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-normal': '#0891B2',
+        'status-warning': '#D97706',
+        'status-critical': '#DC2626',
+        'status-healthy': '#059669',
+        'light-primary': '#00687A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E7490',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#386570',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#00424F',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F1F5F9',
+        'light-surface-container-highest': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#4CD7F6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-9 h-9 rounded-md bg-light-secondary-container border border-light-primary/30 flex items-center justify-center text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+          </div>
+          <div class="min-w-0">
+            
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Predictive Maintenance</p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="/live.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">sensors</span>
+            <span data-design-text-token="label-lg">Live Diagnostics</span>
+          </a>
+          <a href="/benchmarks.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">leaderboard</span>
+            <span data-design-text-token="label-lg">Model Benchmarks</span>
+          </a>
+          <a href="/Batch.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">upload_file</span>
+            <span data-design-text-token="label-lg">Batch Fleet Prediction</span>
+          </a>
+          <a href="/dataset.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-surface-container text-light-primary border border-light-primary/30 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">shield_lock</span>
+            <span data-design-text-token="label-lg">Dataset &amp; Leakage</span>
+          </a>
+          <a href="/architecture.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">account_tree</span>
+            <span data-design-text-token="label-lg">Architecture &amp; SOPs</span>
+          </a>
+          <a href="/about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">menu_book</span>
+            <span data-design-text-token="label-lg">About the Dataset</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Dataset Core</span>
+          <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">AI4I 2020</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10,000 instances • 6 leakage-free inputs</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 min-h-16 px-gutter-lg py-3 bg-light-surface-container-low/80 backdrop-blur-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          
+          <p class="font-body text-body-sm text-light-on-surface-variant hidden xl:block truncate" data-design-text-token="body-sm">
+            AI-Based Industrial Maintenance and Process Optimization System
+          </p>
+        </div>
+
+        
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex items-center gap-3">
+            
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Dataset Exploration &amp; Target Leakage Prevention</h1>
+          </div>
+          
+        </div>
+
+        <!-- 4 KPI Summary Metrics -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch border-b border-light-outline-variant pb-5">
+          <article class="rounded-md bg-light-surface-container border border-light-outline-variant p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total Dataset Instances</span>
+            <span id="datasetTotalRows" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">10,000</span>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container border border-light-outline-variant p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Failure Instances</span>
+            <div class="flex items-center gap-2.5">
+              <span id="datasetFailures" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">339</span>
+              <span id="datasetFailureRate" class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-primary font-mono text-mono-sm" data-design-text-token="mono-sm">3.39% Base Rate</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container border border-light-outline-variant p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Input Features</span>
+            <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">6 Physical Signals</span>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container border border-light-outline-variant p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Target Leakage Features</span>
+            <span class="font-mono text-mono-lg text-light-error tabular-nums" data-design-text-token="mono-lg">7 Excluded Flags</span>
+          </article>
+        </section>
+
+        <!-- 2-Column Analysis Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left: Preventing Target Leakage (6 cols) -->
+          <section class="lg:col-span-6 rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-4">
+            <header class="flex items-center gap-2.5 border-b border-light-outline-variant pb-3">
+              <span class="material-symbols-outlined text-light-primary text-[20px]">verified_user</span>
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Preventing Target Leakage</h2>
+            </header>
+
+            <div class="flex flex-col gap-2.5">
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                In real-world predictive maintenance, models must forecast failure before it happens, using only ambient and operating measurements.
+              </p>
+              <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+                The AI4I dataset includes post-failure diagnostic labels:
+              </p>
+              <ul class="flex flex-col gap-1.5 pl-1 font-body text-body-sm text-light-on-surface-variant">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-error shrink-0"></span>
+                  <span><code class="px-1.5 py-0.5 rounded bg-light-error-container text-light-on-error-container font-mono text-mono-sm">TWF</code> : Tool Wear Failure</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-error shrink-0"></span>
+                  <span><code class="px-1.5 py-0.5 rounded bg-light-error-container text-light-on-error-container font-mono text-mono-sm">HDF</code> : Heat Dissipation Failure</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-error shrink-0"></span>
+                  <span><code class="px-1.5 py-0.5 rounded bg-light-error-container text-light-on-error-container font-mono text-mono-sm">PWF</code> : Power Failure</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-error shrink-0"></span>
+                  <span><code class="px-1.5 py-0.5 rounded bg-light-error-container text-light-on-error-container font-mono text-mono-sm">OSF</code> : Overstrain Failure</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-error shrink-0"></span>
+                  <span><code class="px-1.5 py-0.5 rounded bg-light-error-container text-light-on-error-container font-mono text-mono-sm">RNF</code> : Random Failure</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-error shrink-0"></span>
+                  <span><code class="px-1.5 py-0.5 rounded bg-light-error-container text-light-on-error-container font-mono text-mono-sm">UDI</code> &amp; <code class="px-1.5 py-0.5 rounded bg-light-error-container text-light-on-error-container font-mono text-mono-sm">Product ID</code> : Arbitrary row indices</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Critical Pipeline Rule Callout -->
+            <div class="rounded-md bg-light-tertiary-container/50 border border-light-tertiary/30 border-l-4 border-l-status-warning p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-light-tertiary text-[20px] shrink-0 mt-0.5">warning</span>
+              <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+                <span class="font-label text-label-lg text-light-on-tertiary-container">Critical Pipeline Rule:</span>
+                <span class="text-light-on-surface-variant">All failure-mode flags were strictly excluded from training inputs. Including them creates near-100% artificial accuracy because they record what failed after the fact. Our model relies purely on physical sensor telemetry.</span>
+              </p>
+            </div>
+
+            <!-- Input Features Used in Inference -->
+            <div class="flex flex-col gap-2.5 pt-2 border-t border-light-outline-variant">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Input Features Used in Inference:</h3>
+              <ol class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant list-decimal list-inside">
+                <li>
+                  <span class="font-label text-light-on-surface">Type:</span> Product quality tier (<code class="px-1 py-0.5 rounded bg-light-surface-container-high font-mono text-mono-sm text-light-primary">L</code> = 60%, <code class="px-1 py-0.5 rounded bg-light-surface-container-high font-mono text-mono-sm text-light-primary">M</code> = 30%, <code class="px-1 py-0.5 rounded bg-light-surface-container-high font-mono text-mono-sm text-light-primary">H</code> = 10%)
+                </li>
+                <li><span class="font-label text-light-on-surface">Air temperature [K]:</span> Ambient sensor reading</li>
+                <li><span class="font-label text-light-on-surface">Process temperature [K]:</span> Thermal sensor reading</li>
+                <li><span class="font-label text-light-on-surface">Rotational speed [rpm]:</span> Spindle rotation frequency</li>
+                <li><span class="font-label text-light-on-surface">Torque [Nm]:</span> Motor torque load</li>
+                <li><span class="font-label text-light-on-surface">Tool wear [min]:</span> Duration tool has been actively cutting</li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- Right: Class Imbalance Distribution (6 cols) -->
+          <section class="lg:col-span-6 rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-4">
+            <header class="flex items-center gap-2.5 border-b border-light-outline-variant pb-3">
+              <span class="material-symbols-outlined text-light-primary text-[20px]">bar_chart</span>
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Class Imbalance Distribution</h2>
+            </header>
+
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col items-center gap-3">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Machine Failure Class Distribution</h3>
+
+              <svg viewBox="0 0 520 340" class="w-full h-auto" role="img" aria-label="Machine Failure Class Distribution bar chart showing 9,661 No Failure records versus 339 Failure records">
+                <!-- Y-axis gridlines & labels -->
+                <line x1="78" y1="30" x2="495" y2="30" stroke="#E2E8F0" stroke-width="1"></line>
+                <text x="68" y="34" text-anchor="end" fill="#475569" font-size="11" font-family="Source Code Pro, monospace">10000</text>
+
+                <line x1="78" y1="80" x2="495" y2="80" stroke="#E2E8F0" stroke-width="1"></line>
+                <text x="68" y="84" text-anchor="end" fill="#475569" font-size="11" font-family="Source Code Pro, monospace">8000</text>
+
+                <line x1="78" y1="130" x2="495" y2="130" stroke="#E2E8F0" stroke-width="1"></line>
+                <text x="68" y="134" text-anchor="end" fill="#475569" font-size="11" font-family="Source Code Pro, monospace">6000</text>
+
+                <line x1="78" y1="180" x2="495" y2="180" stroke="#E2E8F0" stroke-width="1"></line>
+                <text x="68" y="184" text-anchor="end" fill="#475569" font-size="11" font-family="Source Code Pro, monospace">4000</text>
+
+                <line x1="78" y1="230" x2="495" y2="230" stroke="#E2E8F0" stroke-width="1"></line>
+                <text x="68" y="234" text-anchor="end" fill="#475569" font-size="11" font-family="Source Code Pro, monospace">2000</text>
+
+                <line x1="78" y1="280" x2="495" y2="280" stroke="#94A3B8" stroke-width="1.5"></line>
+                <text x="68" y="284" text-anchor="end" fill="#475569" font-size="11" font-family="Source Code Pro, monospace">0</text>
+
+                <!-- Plot Border -->
+                <rect x="78" y="30" width="417" height="250" fill="none" stroke="#CBD5E1" stroke-width="1"></rect>
+
+                <!-- Y-axis title -->
+                <text x="20" y="155" text-anchor="middle" fill="#0F172A" font-size="12" font-family="Radio Canada Big, sans-serif" transform="rotate(-90 20 155)">Number of records</text>
+
+                <!-- Bar 1: No Failure (9,661 / 10,000 * 250 = 241.5px -> y = 38.5) -->
+                <rect x="115" y="38.5" width="145" height="241.5" fill="#00687A" rx="2"></rect>
+                <text x="187.5" y="298" text-anchor="middle" fill="#0F172A" font-size="12" font-family="Radio Canada Big, sans-serif">No Failure</text>
+                <text x="187.5" y="56" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="Source Code Pro, monospace">9,661 (96.6%)</text>
+
+                <!-- Bar 2: Failure (339 / 10,000 * 250 = 8.5px -> y = 271.5) -->
+                <rect x="315" y="271.5" width="145" height="8.5" fill="#DC2626" rx="1"></rect>
+                <text x="387.5" y="264" text-anchor="middle" fill="#BA1A1A" font-size="11" font-family="Source Code Pro, monospace">339 (3.4%)</text>
+                <text x="387.5" y="298" text-anchor="middle" fill="#0F172A" font-size="12" font-family="Radio Canada Big, sans-serif">Failure</text>
+
+                <!-- X-axis title -->
+                <text x="286" y="324" text-anchor="middle" fill="#0F172A" font-size="12" font-family="Radio Canada Big, sans-serif">Class</text>
+              </svg>
+
+              <p class="font-mono text-mono-sm text-light-on-surface-variant text-center" data-design-text-token="mono-sm">
+                Class Imbalance: 9,661 Normal vs 339 Failures (28.5:1 ratio).
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <section class="rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-3">
+          <header class="flex items-center gap-2.5 border-b border-light-outline-variant pb-3">
+            <span class="material-symbols-outlined text-light-primary text-[20px]">analytics</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Matplotlib Telemetry &amp; Class Distributions</h2>
+          </header>
+          <p id="datasetChartStatus" class="font-body text-body-sm text-light-on-surface-variant" role="status">Loading sensor distribution plot…</p>
+          <img id="chartDatasetDistributions" alt="Matplotlib AI4I sensor and failure distribution plots" class="w-full h-auto rounded border border-light-outline-variant bg-white" hidden>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+<script src="dataset.js"></script>
+</body></html>

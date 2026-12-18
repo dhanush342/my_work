@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture &amp; Guidance — AI4I Telemetry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-normal': '#0891B2',
+        'status-warning': '#D97706',
+        'status-critical': '#DC2626',
+        'status-healthy': '#059669',
+        'light-primary': '#00687A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E7490',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#386570',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#00424F',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F1F5F9',
+        'light-surface-container-highest': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#4CD7F6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-9 h-9 rounded-md bg-light-secondary-container border border-light-primary/30 flex items-center justify-center text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+          </div>
+          <div class="min-w-0">
+            
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Predictive Maintenance</p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="/live.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">sensors</span>
+            <span data-design-text-token="label-lg">Live Diagnostics</span>
+          </a>
+          <a href="/benchmarks.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">leaderboard</span>
+            <span data-design-text-token="label-lg">Model Benchmarks</span>
+          </a>
+          <a href="/Batch.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">upload_file</span>
+            <span data-design-text-token="label-lg">Batch Fleet Prediction</span>
+          </a>
+          <a href="/dataset.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">shield_lock</span>
+            <span data-design-text-token="label-lg">Dataset &amp; Leakage</span>
+          </a>
+          <a href="/architecture.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-surface-container text-light-primary border border-light-primary/30 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">account_tree</span>
+            <span data-design-text-token="label-lg">Architecture &amp; SOPs</span>
+          </a>
+          <a href="/about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">menu_book</span>
+            <span data-design-text-token="label-lg">About the Dataset</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Dataset Core</span>
+          <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">AI4I 2020</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10,000 instances • 6 leakage-free inputs</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 min-h-16 px-gutter-lg py-3 bg-light-surface-container-low/80 backdrop-blur-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          
+          <p class="font-body text-body-sm text-light-on-surface-variant hidden xl:block truncate" data-design-text-token="body-sm">
+            AI-Based Industrial Maintenance and Process Optimization System
+          </p>
+        </div>
+
+        
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Architecture &amp; Operator Guidance</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">
+            Leakage-safe model training, benchmarking, and binary machine-failure scoring for AI4I telemetry.
+          </p>
+        </div>
+
+        <section class="rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-4">
+          <header class="flex items-center gap-2.5 border-b border-light-outline-variant pb-3">
+            <span class="material-symbols-outlined text-light-primary text-[20px]">account_tree</span>
+            <h2 class="font-title text-title-md text-light-on-surface">AI4I model training and web app plan</h2>
+          </header>
+          <ol class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <li class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4">
+              <span class="font-label text-label-sm text-light-primary">1 · Dataset connection</span>
+              <p class="font-body text-body-sm text-light-on-surface mt-1">Save the CSV path in app_config.json. Validate the required AI4I columns and display its resolved location on Dataset &amp; Leakage Analysis.</p>
+            </li>
+            <li class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4">
+              <span class="font-label text-label-sm text-light-primary">2 · Leakage-safe inputs</span>
+              <p class="font-body text-body-sm text-light-on-surface mt-1">Use Type and the five physical sensor readings to predict Machine failure. Exclude UDI, Product ID, and all post-failure mode flags.</p>
+            </li>
+            <li class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4">
+              <span class="font-label text-label-sm text-light-primary">3 · Train as a 2-layer stack</span>
+              <p class="font-body text-body-sm text-light-on-surface mt-1">Run a reproducible 80/20 stratified split. Layer 1 trains XGBoost, Logistic Regression, Gradient Boosting, AdaBoost, and normal-only Isolation Forest with 5-fold stratified out-of-fold predictions; the final Decision Layer fits Decision Tree, Random Forest, Extra Trees, and their soft-vote consensus on Layer-1 outputs.</p>
+            </li>
+            <li class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4">
+              <span class="font-label text-label-sm text-light-primary">4 · Persist and serve</span>
+              <p class="font-body text-body-sm text-light-on-surface mt-1">Save fitted pipelines and held-out metrics in model_artifacts/. Serve training, benchmark, and batch prediction endpoints through the local Flask app.</p>
+            </li>
+          </ol>
+          <div class="rounded-md bg-light-secondary-container/60 border border-light-primary/20 p-4">
+            <p class="font-label text-label-lg text-light-on-surface">Evaluation and operator flow</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Rank models by failure-class Recall, F1, Precision, Accuracy, ROC-AUC, and PR-AUC; inspect confusion matrices and class reports. Use PR-AUC and Recall alongside Accuracy because only 3.39% of the supplied records indicate failure. The batch page scores new sensor CSVs with a selected trained model.</p>
+            <p class="font-mono text-mono-sm text-light-primary mt-3">Install dependencies: pip install -r requirements.txt · Start: python app.py</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

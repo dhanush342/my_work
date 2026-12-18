@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About the Dataset — AI4I Telemetry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-normal': '#0891B2',
+        'status-warning': '#D97706',
+        'status-critical': '#DC2626',
+        'status-healthy': '#059669',
+        'light-primary': '#00687A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E7490',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#386570',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#00424F',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F1F5F9',
+        'light-surface-container-highest': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#4CD7F6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-9 h-9 rounded-md bg-light-secondary-container border border-light-primary/30 flex items-center justify-center text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+          </div>
+          <div class="min-w-0">
+            
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Predictive Maintenance</p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="/live.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">sensors</span>
+            <span data-design-text-token="label-lg">Live Diagnostics</span>
+          </a>
+          <a href="/benchmarks.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">leaderboard</span>
+            <span data-design-text-token="label-lg">Model Benchmarks</span>
+          </a>
+          <a href="/Batch.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">upload_file</span>
+            <span data-design-text-token="label-lg">Batch Fleet Prediction</span>
+          </a>
+          <a href="/dataset.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">shield_lock</span>
+            <span data-design-text-token="label-lg">Dataset &amp; Leakage</span>
+          </a>
+          <a href="/architecture.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">account_tree</span>
+            <span data-design-text-token="label-lg">Architecture &amp; SOPs</span>
+          </a>
+          <a href="/about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-surface-container text-light-primary border border-light-primary/30 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">menu_book</span>
+            <span data-design-text-token="label-lg">About the Dataset</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Dataset Core</span>
+          <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">AI4I 2020</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10,000 instances • 6 leakage-free inputs</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 min-h-16 px-gutter-lg py-3 bg-light-surface-container-low/80 backdrop-blur-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          
+          <p class="font-body text-body-sm text-light-on-surface-variant hidden xl:block truncate" data-design-text-token="body-sm">
+            AI-Based Industrial Maintenance and Process Optimization System
+          </p>
+        </div>
+
+        
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">About the AI4I 2020 Dataset</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1 max-w-prose text-pretty" data-design-text-token="body-md">
+            A synthetic industrial milling machine predictive maintenance dataset modeling real-world physical failure modes across 10,000 operational cycles and 14 columns.
+          </p>
+        </div>
+
+        <!-- Summary KPI Strip -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+          <div class="rounded-md bg-light-surface-container border border-light-outline-variant p-4">
+            <p class="font-label text-label-sm text-light-on-surface-variant uppercase">Total Instances</p>
+            <p class="font-mono text-mono-lg text-light-primary tabular-nums mt-1">10,000</p>
+          </div>
+          <div class="rounded-md bg-light-surface-container border border-light-outline-variant p-4">
+            <p class="font-label text-label-sm text-light-on-surface-variant uppercase">Total Columns</p>
+            <p class="font-mono text-mono-lg text-light-on-surface tabular-nums mt-1">14</p>
+          </div>
+          <div class="rounded-md bg-light-surface-container border border-light-outline-variant p-4">
+            <p class="font-label text-label-sm text-light-on-surface-variant uppercase">Failure Modes</p>
+            <p class="font-mono text-mono-lg text-light-tertiary tabular-nums mt-1">5</p>
+          </div>
+          <div class="rounded-md bg-light-surface-container border border-light-outline-variant p-4">
+            <p class="font-label text-label-sm text-light-on-surface-variant uppercase">Missing Values</p>
+            <p class="font-mono text-mono-lg text-light-primary tabular-nums mt-1">0</p>
+          </div>
+        </section>
+
+        <!-- Structured Schema Dictionary Table -->
+        <section class="rounded-md bg-light-surface-container border border-light-outline-variant overflow-hidden">
+          <header class="p-4 border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Schema Dictionary (14 Columns)</h2>
+          </header>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-high border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Column Name</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Data Type</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Unit / Range</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Physical Meaning</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant font-mono text-mono-sm">
+                <tr><td class="px-4 py-2.5 text-light-outline">UDI</td><td class="px-4 py-2.5">Integer</td><td class="px-4 py-2.5">1 – 10,000</td><td class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">Unique row identifier (excluded from ML inputs)</td></tr>
+                <tr><td class="px-4 py-2.5 text-light-outline">Product ID</td><td class="px-4 py-2.5">String</td><td class="px-4 py-2.5">L/M/H + Serial</td><td class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">Quality variant prefix plus serial number (excluded)</td></tr>
+                <tr><td class="px-4 py-2.5 text-light-primary">Type</td><td class="px-4 py-2.5">Categorical</td><td class="px-4 py-2.5">L (60%), M (30%), H (10%)</td><td class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">Product quality variant governing overstrain limits</td></tr>
+                <tr><td class="px-4 py-2.5 text-light-primary">Air temperature [K]</td><td class="px-4 py-2.5">Float</td><td class="px-4 py-2.5">Kelvin (~300 K)</td><td class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">Ambient shop-floor air temperature (random walk σ=2 K)</td></tr>
+                <tr><td class="px-4 py-2.5 text-light-primary">Process temperature [K]</td><td class="px-4 py-2.5">Float</td><td class="px-4 py-2.5">Kelvin (~310 K)</td><td class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">Milling spindle process temperature (Air + 10 K, σ=1 K)</td></tr>
+                <tr><td class="px-4 py-2.5 text-light-primary">Rotational speed [rpm]</td><td class="px-4 py-2.5">Integer</td><td class="px-4 py-2.5">rpm (1168 – 2886)</td><td class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">Spindle speed derived from 2,860 W nominal power</td></tr>
+                <tr><td class="px-4 py-2.5 text-light-primary">Torque [Nm]</td><td class="px-4 py-2.5">Float</td><td class="px-4 py-2.5">Nm (3.8 – 76.6)</td><td class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">Cutting torque (μ=40 Nm, σ=10 Nm)</td></tr>
+                <tr><td class="px-4 py-2.5 text-light-primary">Tool wear [min]</td><td class="px-4 py-2.5">Integer</td><td class="px-4 py-2.5">minutes (0 – 253)</td><td class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">Cumulative wear (+2/3/5 min per H/M/L product)</td></tr>
+                <tr><td class="px-4 py-2.5 text-light-error">Machine failure</td><td class="px-4 py-2.5">Binary</td><td class="px-4 py-2.5">0 / 1 (Target)</td><td class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">Primary target label; 1 if any of the 5 failure modes triggers</td></tr>
+                <tr><td class="px-4 py-2.5 text-light-tertiary">TWF, HDF, PWF, OSF, RNF</td><td class="px-4 py-2.5">Binary (×5)</td><td class="px-4 py-2.5">0 / 1 (Sub-targets)</td><td class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">Independent failure mode indicators (excluded from X to prevent leakage)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Attribution & Citation -->
+        
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

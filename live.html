@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Machine Diagnostics — AI4I Telemetry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-normal': '#0891B2',
+        'status-warning': '#D97706',
+        'status-critical': '#DC2626',
+        'status-healthy': '#059669',
+        'light-primary': '#00687A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E7490',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#386570',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#00424F',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F1F5F9',
+        'light-surface-container-highest': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#4CD7F6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-9 h-9 rounded-md bg-light-secondary-container border border-light-primary/30 flex items-center justify-center text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+          </div>
+          <div class="min-w-0">
+            
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Predictive Maintenance</p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="/live.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-surface-container text-light-primary border border-light-primary/30 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">sensors</span>
+            <span data-design-text-token="label-lg">Live Diagnostics</span>
+          </a>
+          <a href="/benchmarks.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">leaderboard</span>
+            <span data-design-text-token="label-lg">Model Benchmarks</span>
+          </a>
+          <a href="/Batch.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">upload_file</span>
+            <span data-design-text-token="label-lg">Batch Fleet Prediction</span>
+          </a>
+          <a href="/dataset.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">shield_lock</span>
+            <span data-design-text-token="label-lg">Dataset &amp; Leakage</span>
+          </a>
+          <a href="/architecture.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">account_tree</span>
+            <span data-design-text-token="label-lg">Architecture &amp; SOPs</span>
+          </a>
+          <a href="/about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">menu_book</span>
+            <span data-design-text-token="label-lg">About the Dataset</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Dataset Core</span>
+          <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">AI4I 2020</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10,000 instances • 6 leakage-free inputs</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 min-h-16 px-gutter-lg py-3 bg-light-surface-container-low/80 backdrop-blur-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          
+          <p class="font-body text-body-sm text-light-on-surface-variant hidden xl:block truncate" data-design-text-token="body-sm">
+            AI-Based Industrial Maintenance and Process Optimization System
+          </p>
+        </div>
+
+        
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- Page Heading -->
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Live Machine Diagnostics</h1>
+            
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="resetBtn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-light-surface-container-high border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-bright transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Reset Nominal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary 12-Column Diagnostic Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left: Interactive Sensor Input Panel (5 cols) -->
+          <section class="lg:col-span-5 rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-5">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sensor Telemetry Inputs</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">6 leakage-free operational features</p>
+              </div>
+              <span class="material-symbols-outlined text-light-primary text-[20px]">tune</span>
+            </header>
+
+            <!-- Product Quality Type -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Product Quality Type</span>
+                <span id="typeLabel" class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">M (Medium • 30%)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2" role="group" aria-label="Product Quality Type">
+                <button type="button" data-type="L" class="type-btn py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-md hover:border-light-primary transition-colors">L (Low)</button>
+                <button type="button" data-type="M" class="type-btn py-2 rounded-md border border-light-primary bg-light-secondary-container text-light-primary font-mono text-mono-md transition-colors">M (Med)</button>
+                <button type="button" data-type="H" class="type-btn py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-md hover:border-light-primary transition-colors">H (High)</button>
+              </div>
+            </div>
+
+            <!-- Sliders -->
+            <div class="flex flex-col gap-4">
+              <!-- Air Temperature -->
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Air Temperature [K]</span>
+                  <span id="airTempVal" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">298.9 K</span>
+                </div>
+                <input id="airTemp" type="range" min="295.3" max="304.5" value="298.9" step="0.1" class="w-full h-1.5 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer">
+                <div class="flex justify-between font-mono text-mono-sm text-light-outline">
+                  <span>295.3 K</span><span>304.5 K</span>
+                </div>
+              </label>
+
+              <!-- Process Temperature -->
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Process Temperature [K]</span>
+                  <span id="procTempVal" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">309.4 K</span>
+                </div>
+                <input id="procTemp" type="range" min="305.7" max="313.8" value="309.4" step="0.1" class="w-full h-1.5 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer">
+                <div class="flex justify-between font-mono text-mono-sm text-light-outline">
+                  <span>305.7 K</span><span>313.8 K</span>
+                </div>
+              </label>
+
+              <!-- Rotational Speed -->
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Rotational Speed [rpm]</span>
+                  <span id="rpmVal" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">1,551 rpm</span>
+                </div>
+                <input id="rpm" type="range" min="1168" max="2886" value="1551" step="1" class="w-full h-1.5 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer">
+                <div class="flex justify-between font-mono text-mono-sm text-light-outline">
+                  <span>1,168 rpm</span><span>2,886 rpm</span>
+                </div>
+              </label>
+
+              <!-- Torque -->
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Torque [Nm]</span>
+                  <span id="torqueVal" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">42.8 Nm</span>
+                </div>
+                <input id="torque" type="range" min="3.8" max="76.6" value="42.8" step="0.1" class="w-full h-1.5 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer">
+                <div class="flex justify-between font-mono text-mono-sm text-light-outline">
+                  <span>3.8 Nm</span><span>76.6 Nm</span>
+                </div>
+              </label>
+
+              <!-- Tool Wear -->
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Tool Wear [min]</span>
+                  <span id="wearVal" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">98 min</span>
+                </div>
+                <input id="wear" type="range" min="0" max="253" value="98" step="1" class="w-full h-1.5 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer">
+                <div class="flex justify-between font-mono text-mono-sm text-light-outline">
+                  <span>0 min</span><span>253 min</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Derived Telemetry Strip -->
+            
+          </section>
+
+          <!-- Right: Overview, Presets, Model Selection, Prediction Output, SHAP & SOP (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <!-- Overview & Quick Telemetry Presets -->
+            <section class="rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-4">
+              <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+                <span class="font-label text-label-lg text-light-on-surface">Overview:</span> Input operational sensor telemetry to evaluate machine failure probability, anomaly likelihood, and rule-based physical diagnostic alerts in real time.
+              </p>
+
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Quick Telemetry Presets</span>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Quick Telemetry Presets">
+                  <button type="button" data-preset="nominal" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-light-primary bg-light-secondary-container text-light-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+                    <span class="w-2 h-2 rounded-full bg-status-healthy shrink-0"></span>
+                    <span>Normal Operation</span>
+                  </button>
+                  <button type="button" data-preset="twf" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:border-light-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+                    <span class="w-2 h-2 rounded-full bg-status-warning shrink-0"></span>
+                    <span>Tool Wear Stress</span>
+                  </button>
+                  <button type="button" data-preset="hdf" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:border-light-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+                    <span class="w-2 h-2 rounded-full bg-status-critical shrink-0"></span>
+                    <span>Overheating Risk</span>
+                  </button>
+                  <button type="button" data-preset="pwf" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:border-light-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+                    <span class="w-2 h-2 rounded-full bg-status-warning shrink-0"></span>
+                    <span>Power Overload</span>
+                  </button>
+                  <button type="button" data-preset="osf" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:border-light-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+                    <span class="w-2 h-2 rounded-full bg-status-critical shrink-0"></span>
+                    <span>Heavy Overstrain</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Diagnostic Results Card -->
+            <section class="rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-5">
+              <header class="flex items-center gap-2.5 border-b border-light-outline-variant pb-3">
+                <span class="material-symbols-outlined text-light-primary text-[20px]">assessment</span>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Diagnostic Results</h2>
+              </header>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <!-- Left: Semi-Circular Gauge (5 cols) -->
+                <div class="md:col-span-5 flex flex-col items-center justify-center gap-1">
+                  <span id="gaugeTitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Stacked Ensemble Score</span>
+                  <div class="relative w-full max-w-[240px] flex flex-col items-center">
+                    <svg viewBox="0 0 240 132" class="w-full h-auto overflow-visible" aria-hidden="true">
+                      <!-- Background Track Zones (0-35% healthy, 35-65% warning, 65-100% critical) -->
+                      <!-- Center (120, 114), Radius 84, StrokeWidth 22 -->
+                      <!-- 0 to 35% (180deg to 117deg) -->
+                      <path d="M 36 114 A 84 84 0 0 1 81.9 39.2" fill="none" stroke="#D1FAE5" stroke-width="22" stroke-linecap="butt"></path>
+                      <!-- 35% to 65% (117deg to 63deg) -->
+                      <path d="M 81.9 39.2 A 84 84 0 0 1 158.1 39.2" fill="none" stroke="#FEF3C7" stroke-width="22" stroke-linecap="butt"></path>
+                      <!-- 65% to 100% (63deg to 0deg) -->
+                      <path d="M 158.1 39.2 A 84 84 0 0 1 204 114" fill="none" stroke="#FEE2E2" stroke-width="22" stroke-linecap="butt"></path>
+
+                      <!-- Threshold Marker at 65% -->
+                      <line x1="153.1" y1="49.0" x2="163.1" y2="29.4" stroke="#DC2626" stroke-width="3" stroke-linecap="round"></line>
+
+                      <!-- Scale Ticks & Labels -->
+                      <line x1="21" y1="114" x2="26" y2="114" stroke="#64748B" stroke-width="1"></line>
+                      <text x="15" y="118" text-anchor="end" fill="#475569" font-size="11" font-family="Source Code Pro, monospace">0</text>
+
+                      <line x1="120" y1="14" x2="120" y2="19" stroke="#64748B" stroke-width="1"></line>
+                      <text x="120" y="10" text-anchor="middle" fill="#475569" font-size="11" font-family="Source Code Pro, monospace">50</text>
+
+                      <line x1="214" y1="114" x2="219" y2="114" stroke="#64748B" stroke-width="1"></line>
+                      <text x="223" y="118" text-anchor="start" fill="#475569" font-size="11" font-family="Source Code Pro, monospace">100</text>
+
+                      <!-- Dynamic Needle Indicator -->
+                      <g id="gaugeNeedleGroup" transform="rotate(-89.5 120 114)">
+                        <line x1="120" y1="43" x2="120" y2="17" stroke="#00687A" stroke-width="3.5" stroke-linecap="round"></line>
+                      </g>
+                    </svg>
+                    <span id="probValue" class="font-mono text-display-lg text-light-on-surface tabular-nums -mt-11" data-design-text-token="display-lg">0.3%</span>
+                  </div>
+                </div>
+
+                <!-- Right: Prediction Callout + Classification Metadata (7 cols) -->
+                <div class="md:col-span-7 flex flex-col gap-3.5">
+                  <div id="predictionCard" class="rounded-md bg-light-secondary-container/50 border border-light-primary/25 border-l-4 border-l-status-healthy p-4 flex flex-col gap-2">
+                    <div class="flex items-center gap-2">
+                      <span id="predIcon" class="material-symbols-outlined text-status-healthy text-[20px] shrink-0">check_box</span>
+                      <span id="predHeadline" class="font-label text-label-lg text-light-primary uppercase tracking-wide" data-design-text-token="label-lg">PREDICTED: NO FAILURE CLASS</span>
+                    </div>
+                    <p id="predDesc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                      Machine operating safely within acceptable parameters. Continue routine scheduled inspections.
+                    </p>
+                  </div>
+
+                  <div class="flex flex-col gap-2 pl-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Classification Decision:</span>
+                      <span id="classDecision" class="px-2.5 py-0.5 rounded bg-light-surface-container-high border border-light-outline-variant font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Nominal (0)</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span id="scoreLabel" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Model Score:</span>
+                      <span id="confProb" class="px-2.5 py-0.5 rounded bg-light-surface-container-high border border-light-outline-variant font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">0.27%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Physics-Informed Diagnostic Advisory -->
+            <section class="rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-3.5">
+              <header class="flex items-center gap-2.5 border-b border-light-outline-variant pb-2.5">
+                <span class="material-symbols-outlined text-light-primary text-[20px]">build</span>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Physics-Informed Diagnostic Advisory</h2>
+              </header>
+
+              <div id="advisoryCard" class="rounded-md bg-light-secondary-container/40 border border-light-primary/20 border-l-4 border-l-status-healthy p-4 flex items-start gap-2.5">
+                <span id="advisoryDot" class="w-2.5 h-2.5 rounded-full bg-status-healthy shrink-0 mt-1.5"></span>
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  <span id="advisoryTitle" class="font-label text-label-lg text-light-on-surface">All Physical Diagnostics Nominal:</span>
+                  <span id="advisoryBody" class="text-light-on-surface-variant">Thermal dissipation, mechanical power envelope, and tool cutting stress are all within baseline limits.</span>
+                </p>
+              </div>
+
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Educational demonstration prototype. Predictions must be verified by certified industrial maintenance personnel.
+              </p>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="live.js"></script>
+</body></html>

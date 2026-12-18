@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Benchmarks &amp; Reports — AI4I Telemetry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-normal': '#0891B2',
+        'status-warning': '#D97706',
+        'status-critical': '#DC2626',
+        'status-healthy': '#059669',
+        'light-primary': '#00687A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E7490',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#386570',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#00424F',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F1F5F9',
+        'light-surface-container-highest': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#4CD7F6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } body:not(.benchmarks-ready) #rankingBars, body:not(.benchmarks-ready) #leaderboardBody, body:not(.benchmarks-ready) #crBody, body:not(.benchmarks-ready) #cmTN, body:not(.benchmarks-ready) #cmFP, body:not(.benchmarks-ready) #cmFN, body:not(.benchmarks-ready) #cmTP { visibility: hidden; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-9 h-9 rounded-md bg-light-secondary-container border border-light-primary/30 flex items-center justify-center text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+          </div>
+          <div class="min-w-0">
+            
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Predictive Maintenance</p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="/live.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">sensors</span>
+            <span data-design-text-token="label-lg">Live Diagnostics</span>
+          </a>
+          <a href="/benchmarks.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-surface-container text-light-primary border border-light-primary/30 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">leaderboard</span>
+            <span data-design-text-token="label-lg">Model Benchmarks</span>
+          </a>
+          <a href="/Batch.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">upload_file</span>
+            <span data-design-text-token="label-lg">Batch Fleet Prediction</span>
+          </a>
+          <a href="/dataset.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">shield_lock</span>
+            <span data-design-text-token="label-lg">Dataset &amp; Leakage</span>
+          </a>
+          <a href="/architecture.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">account_tree</span>
+            <span data-design-text-token="label-lg">Architecture &amp; SOPs</span>
+          </a>
+          <a href="/about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">menu_book</span>
+            <span data-design-text-token="label-lg">About the Dataset</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Dataset Core</span>
+          <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">AI4I 2020</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10,000 instances • 6 leakage-free inputs</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Ensemble Strategy Performance &amp; Reports</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1">Unified 2-layer stacked ensemble (Layer-1 base stack → Decision Tree, Random Forest, Extra Trees consensus) evaluated on the held-out 20% test split.</p>
+          </div>
+          
+        </div>
+
+        <!-- 3 Ensemble KPI Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <article class="rounded-md bg-light-surface-container border border-light-primary/40 p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center gap-2 text-light-primary">
+              <span class="material-symbols-outlined text-[18px]">military_tech</span>
+              <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Ensemble Failure Recall</span>
+            </div>
+            <p id="championRecallName" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">—</p>
+            <p id="championRecallValue" class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Recall: —</p>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container border border-light-outline-variant p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center gap-2 text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px] text-light-primary">balance</span>
+              <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Ensemble F1-Score</span>
+            </div>
+            <p id="championF1Name" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">—</p>
+            <p id="championF1Value" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">F1-Score: —</p>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container border border-light-outline-variant p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center gap-2 text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px] text-light-primary">verified</span>
+              <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Ensemble Overall Accuracy</span>
+            </div>
+            <p id="championAccuracyName" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">—</p>
+            <p id="championAccuracyValue" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Accuracy: —</p>
+          </article>
+        </section>
+
+        <!-- Ensemble Strategy Metric Breakdown -->
+        <section class="rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-4">
+          <header class="flex items-center gap-2.5 border-b border-light-outline-variant pb-3">
+            <span class="material-symbols-outlined text-light-primary text-[20px]">trending_up</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ensemble Strategy Metric Breakdown</h2>
+          </header>
+
+          <div class="flex flex-col gap-3 pt-1">
+            <h3 id="chartTitle" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Stacked Decision Layer Ensemble — Evaluation Metrics</h3>
+            <div id="rankingBars" class="flex flex-col gap-2.5"></div>
+            <div class="flex justify-between pl-36 pr-12 font-mono text-mono-sm text-light-outline pt-1 border-t border-light-outline-variant">
+              <span>0.0</span><span>0.2</span><span>0.4</span><span>0.6</span><span>0.8</span><span>1.0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ensemble Evaluation Summary -->
+        <section class="rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-4">
+          <header class="flex items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-primary text-[20px]">table_chart</span>
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ensemble Strategy Summary</h2>
+            </div>
+            <button id="downloadCsvBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-light-surface-container-high border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-bright transition-colors">
+              <span class="material-symbols-outlined text-[16px]">download</span>
+              <span>Download Metrics CSV</span>
+            </button>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-high border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-3 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">#</th>
+                  <th scope="col" class="px-3 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Strategy</th>
+                  <th scope="col" class="px-3 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Accuracy</th>
+                  <th scope="col" class="px-3 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Precision</th>
+                  <th scope="col" class="px-3 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Recall</th>
+                  <th scope="col" class="px-3 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">F1</th>
+                  <th scope="col" class="px-3 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">ROC-AUC</th>
+                  <th scope="col" class="px-3 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">PR-AUC</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody" class="divide-y divide-light-outline-variant font-mono text-mono-sm text-light-on-surface"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Ensemble Confusion Matrix & Detailed Report -->
+        <section class="rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-4">
+          <header class="flex items-center gap-2.5 border-b border-light-outline-variant pb-3">
+            <span class="material-symbols-outlined text-light-primary text-[20px]">manage_search</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ensemble Confusion Matrix &amp; Classification Report</h2>
+          </header>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start pt-1">
+            <!-- Left: Confusion Matrix Heatmap (6 cols) -->
+            <div class="lg:col-span-6 rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+              <h3 id="cmTitle" class="font-title text-title-md text-light-on-surface text-center" data-design-text-token="title-md">Stacked Decision Layer Ensemble - Confusion Matrix</h3>
+              <div class="grid grid-cols-3 gap-2 items-center text-center">
+                <div></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Pred: Nominal (0)</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Pred: Failure (1)</span>
+
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase text-right pr-2">Actual: 0</span>
+                <div class="rounded-md bg-light-primary text-light-on-primary py-6 px-3 flex flex-col items-center justify-center">
+                  <span id="cmTN" class="font-mono text-mono-lg tabular-nums">—</span>
+                  <span class="font-body text-body-sm text-light-on-primary">True Negative</span>
+                </div>
+                <div class="rounded-md bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant py-6 px-3 flex flex-col items-center justify-center">
+                  <span id="cmFP" class="font-mono text-mono-lg tabular-nums">—</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">False Positive</span>
+                </div>
+
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase text-right pr-2">Actual: 1</span>
+                <div class="rounded-md bg-light-error-container text-light-on-error-container border border-light-error/30 py-6 px-3 flex flex-col items-center justify-center">
+                  <span id="cmFN" class="font-mono text-mono-lg tabular-nums">—</span>
+                  <span class="font-body text-body-sm text-light-error">False Negative</span>
+                </div>
+                <div class="rounded-md bg-light-primary-container text-light-on-primary-container py-6 px-3 flex flex-col items-center justify-center">
+                  <span id="cmTP" class="font-mono text-mono-lg tabular-nums">—</span>
+                  <span class="font-body text-body-sm text-light-on-primary-container">True Positive</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Classification Report (6 cols) -->
+            <div class="lg:col-span-6 rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Classification Report: <span id="crModelName" class="text-light-primary font-mono">XGBoost</span></span>
+                <span id="testRowCount" class="font-mono text-mono-sm text-light-on-surface-variant">n = —</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container border border-light-outline-variant p-3 overflow-x-auto">
+                <table class="w-full text-right font-mono text-mono-sm text-light-on-surface border-collapse">
+                  <thead class="border-b border-light-outline-variant text-light-on-surface-variant">
+                    <tr>
+                      <th class="py-1.5 text-left font-medium">Class</th>
+                      <th class="py-1.5 font-medium">precision</th>
+                      <th class="py-1.5 font-medium">recall</th>
+                      <th class="py-1.5 font-medium">f1-score</th>
+                      <th class="py-1.5 font-medium">support</th>
+                    </tr>
+                  </thead>
+                  <tbody id="crBody" class="divide-y divide-light-outline-variant/50"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Matplotlib Diagnostic Charts -->
+        <section class="rounded-md bg-light-surface-container border border-light-outline-variant p-5 flex flex-col gap-4">
+          <header class="flex items-center gap-2.5 border-b border-light-outline-variant pb-3">
+            <span class="material-symbols-outlined text-light-primary text-[20px]">monitoring</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Matplotlib Benchmark Visualizations</h2>
+          </header>
+          <p id="chartsStatus" class="font-body text-body-sm text-light-on-surface-variant" role="status">Loading Matplotlib graphs…</p>
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-lg">
+            <figure class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-2">
+              <figcaption class="font-label text-label-sm text-light-on-surface-variant uppercase">Ensemble Strategy Metrics</figcaption>
+              <img id="chartModelComparison" alt="Matplotlib ensemble strategy metric summary bar chart" class="w-full h-auto rounded border border-light-outline-variant bg-white" hidden>
+            </figure>
+            <figure class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-2">
+              <figcaption class="font-label text-label-sm text-light-on-surface-variant uppercase">ROC &amp; Precision-Recall Curves</figcaption>
+              <img id="chartRocPr" alt="Matplotlib ROC and Precision-Recall curves" class="w-full h-auto rounded border border-light-outline-variant bg-white" hidden>
+            </figure>
+            <figure class="xl:col-span-2 rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-2">
+              <figcaption class="font-label text-label-sm text-light-on-surface-variant uppercase">Ensemble Confusion Matrix</figcaption>
+              <img id="chartConfusionMatrices" alt="Matplotlib ensemble confusion matrix heatmap" class="w-full h-auto rounded border border-light-outline-variant bg-white max-w-2xl mx-auto" hidden>
+            </figure>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="benchmarks.js"></script>
+</body></html>
