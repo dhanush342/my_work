@@ -1,4 +1,4 @@
-﻿# AI4I 2020 Predictive Maintenance System
+# AI4I 2020 Predictive Maintenance System
 
 An end-to-end industrial predictive maintenance web application built on the **AI4I 2020 Predictive Maintenance Dataset** (`10,000` operational cycles, `339` machine failures, `3.39%` failure base rate). It trains a leakage-safe **2-layer stacked ensemble**, generates Matplotlib evaluation plots, and serves live diagnostics, batch fleet CSV scoring, and benchmark reports through a Waitress + Flask backend.
 
