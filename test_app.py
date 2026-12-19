@@ -111,6 +111,10 @@ def test_flask_pages_and_api_end_to_end():
         assert resp.headers.get("X-Content-Type-Options") == "nosniff"
         assert resp.headers.get("X-Frame-Options") == "SAMEORIGIN"
 
+    css_resp = client.get("/styles.css")
+    assert css_resp.status_code == 200
+    assert "text/css" in css_resp.headers.get("Content-Type", "")
+
     for alias in [
         "/live-machine-diagnostics/LiveMachineDiagnostics.html",
         "/model-benchmarks-reports/ModelBenchmarksReports.html",

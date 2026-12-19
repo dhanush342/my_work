@@ -48,7 +48,7 @@ ALLOWED_PAGES = {
     "architecture.html",
     "about.html",
 }
-ALLOWED_ASSETS = {"benchmarks.js", "batch.js", "dataset.js", "live.js"}
+ALLOWED_ASSETS = {"benchmarks.js", "batch.js", "dataset.js", "live.js", "styles.css"}
 
 _TRAIN_LOCK = threading.Lock()
 _CACHE_LOCK = threading.Lock()
